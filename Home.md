@@ -40,10 +40,6 @@ By default, the script will furrify your whole load order. If you want to just f
 
 By default, semi-random races will be chosen for the NPCs. If you want them all to be a certain race, put the race name between quotes. The race name is the internal editor ID of the races, which you can find by scrolling down a bit. Note that case matters.
 
-`GHOUL_RACE = 'FFOSnekdogRace';`
-
-By default, Ghouls (not Feral Ghouls, the regular friendly type) are turned into Nightstalkers. If you want them to be a different race, replace 'FFOSnekdogRace' with the other race name, or replace it with '' to leave them as they are.
-
 Scroll down a bit to see the next section.
 
 	SetClassProb(CLASS_MINUTEMEN, 'FFOLykaiosRace', 30);
@@ -57,7 +53,6 @@ Scroll down a bit to see the next section.
 	// SetClassProb(CLASS_BOS, 'FFOHumanRace', 10);
         ... etc ...
 
-
 This next long section defines the furry races that NPCs will turn into. By default, non-combatants (settlers, city people, Institute) are more likely to be prey animals and fighters, good or bad, are more likely to be predators. But you can change that.
 
 The line above says that tigers and horses have an equal chance of being Minutemen; foxes are half as likely, and hyenas are half as likely as foxes. You don't have to make sure the numbers add up to 100, but if this is too confusing just make sure they do and you can treat them as percentages.
@@ -66,11 +61,15 @@ The two slashes starting the last line mean that it will be ignored. Take the tw
 
 There are also classes to keep related NPCs together--Piper and Nat, the Cabots, and Deacon's different instances. For consistency the rest of the companions have classes as well. By default there's a companion of each race.
 
+    SetClassProb(CLASS_GHOUL, 'FFOSnekdogRace', 100);
+
+By default, Ghouls (not Feral Ghouls, the regular friendly type) are turned into Nightstalkers (snekdogs). If you want them to be a different race, as with any other class, replace 'FFOSnekdogRace' with the other race name, or set it to 0 or take out the line to leave ghouls as they are.
+
     AssignNPCRace('MamaMurphy', 'FFOLionRace'); // Her hat is tailored to the lioness head
     AssignNPCRace('DLC04Mason', 'FFOHorseRace'); // I just like him this way
 
 Individual NPCs can be assigned races. Add as many lines here as you like. You need the NPC's editor ID, not the name you see in the game. 
 
-## Level 3: But what about my furries? I have furries too!
+## Level 3: But what about myyyy furries? I have furries too!
 
 If you made a furry race and want to include it in Furry Fallout, your furries can play too. You just have to provide a little information, is all.
