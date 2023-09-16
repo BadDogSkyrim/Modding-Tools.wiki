@@ -44,6 +44,10 @@ By default, the script will furrify your whole load order. If you want to just f
 
 By default, semi-random races will be chosen for the NPCs. If you want them all to be a certain race, put the race name between quotes. The race name is the internal editor ID of the races, which you can find by scrolling down a bit. Note that case matters.
 
+    EXTRA_NPCS = TRUE;              // For more variety
+
+FO4 got really lazy when it came to generic NPCs--settlers, raiders, and so forth. You get about 5 faces and that's it. By default, this script will generate extra NPC faces and put them in the lists so you have more variety. Turn this off if you're just furrifying a subset NPCs.
+
 Scroll down a bit to see the next section.
 
 	SetClassProb(CLASS_MINUTEMEN, 'FFOLykaiosRace', 30);
