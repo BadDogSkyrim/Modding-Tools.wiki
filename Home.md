@@ -70,3 +70,5 @@ There are also classes to keep related NPCs together--Piper and Nat, the Cabots,
     AssignNPCRace('DLC04Mason', 'FFOHorseRace'); // I just like him this way
 
 Individual NPCs can be assigned races. Add as many lines here as you like. You need the NPC's editor ID, not the name you see in the game. 
+
+## But what about my furries? I have furries too!
