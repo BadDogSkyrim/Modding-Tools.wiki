@@ -24,7 +24,7 @@ That's it!
 
 ## Level 2: I want furries, but not your furries! Waaah!
 
-Yeah, ok. It's a little more work but not much, depending on exactly what you want to do. You need to edit a few easy parts of the script before running it. 
+Yeah, ok, I got you. It's a little more work but not much, depending on exactly what you want to do. You need to edit a few easy parts of the script before running it. 
 
 FFO_Furrifier.pas in the text editor of your choice and change the following.
 
@@ -72,3 +72,5 @@ There are also classes to keep related NPCs together--Piper and Nat, the Cabots,
 Individual NPCs can be assigned races. Add as many lines here as you like. You need the NPC's editor ID, not the name you see in the game. 
 
 ## But what about my furries? I have furries too!
+
+Your furries can play too.
