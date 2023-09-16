@@ -71,6 +71,6 @@ There are also classes to keep related NPCs together--Piper and Nat, the Cabots,
 
 Individual NPCs can be assigned races. Add as many lines here as you like. You need the NPC's editor ID, not the name you see in the game. 
 
-## But what about my furries? I have furries too!
+## Level 3: But what about my furries? I have furries too!
 
-Your furries can play too.
+If you made a furry race and want to include it in Furry Fallout, your furries can play too. You just have to provide a little information, is all.
