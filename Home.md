@@ -58,4 +58,15 @@ Scroll down a bit to see the next section.
         ... etc ...
 
 
-This next long section defines the furry races that NPCs will turn into. The line above says that Minutemen have 30 out of X chance of being Lykaios. It's not 30% because it depends on the other races that might be Minutemen. 
+This next long section defines the furry races that NPCs will turn into. By default, non-combatants (settlers, city people, Institute) are more likely to be prey animals and fighters, good or bad, are more likely to be predators. But you can change that.
+
+The line above says that tigers and horses have an equal chance of being Minutemen; foxes are half as likely, and hyenas are half as likely as foxes. You don't have to make sure the numbers add up to 100, but if this is too confusing just make sure they do and you can treat them as percentages.
+
+The two slashes starting the last line mean that it will be ignored. Take the two slashes out and some of the Minutemen will stay human. If you want all the Minutemen to be human (or any other race) set all the other numbers to 0 or take their lines out entirely. There are classes for all the major factions--Railroad, Brotherhood of Steel, raiders of different types, and so forth. 
+
+There are also classes to keep related NPCs together--Piper and Nat, the Cabots, and Deacon's different instances. For consistency the rest of the companions have classes as well. By default there's a companion of each race.
+
+    AssignNPCRace('MamaMurphy', 'FFOLionRace'); // Her hat is tailored to the lioness head
+    AssignNPCRace('DLC04Mason', 'FFOHorseRace'); // I just like him this way
+
+Individual NPCs can be assigned races. Add as many lines here as you like. You need the NPC's editor ID, not the name you see in the game. 
