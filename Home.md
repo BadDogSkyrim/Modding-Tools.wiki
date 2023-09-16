@@ -10,11 +10,15 @@ Oh, and you have to have a working installation of Furry Fallout (FFO) too, of c
 
 Okay, you just want to furrify your load order. Here's how. 
 
-1. Start up FO4Edit. Select your entire load order up to and including FurryFallout, or FurryFalloutDLC if you have the DLCs. This should be the last non-furry plugin in your load order. If not you probably did something wrong and should review the FFO installation notes.
+1. Start up FO4Edit. Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes.
 
 2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier and let it run. Exit saving the FFOPatch.esp that it created.
 
 3. Launch the Creation Kit. Load "FFOPatch.esp". Select "Actors" in the left pane of the Object Window. Select all NPCs. Click Ctrl-F4 (yes, really). It will ask, "Export face gen data for all selected NPCs?" Tell it yes, it should do what you asked it to do. Wait--it will take a while.
+
+4. If you use Mod Organizer, I'm assuming you know what you're doing. You probably want to run both xEdit and CK through MO, and you'll have to check that the generated files were put somewhere useful.
+
+5. If you use Vortex everything happens in the game folder, which is fine unless you're switching between furry and non-furry profiles. And why would you do that?
 
 That's it!
 
