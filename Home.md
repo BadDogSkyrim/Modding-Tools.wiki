@@ -12,7 +12,7 @@ Okay, you just want to furrify your load order. Here's how.
 
 1. Start up FO4Edit. Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes.
 
-2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier and let it run. Exit saving the FFOPatch.esp that it created.
+2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier and let it run. Exit, saving the FFOPatch.esp that it created.
 
 3. Launch the Creation Kit. Load "FFOPatch.esp". Select "Actors" in the left pane of the Object Window. Select all NPCs. Click Ctrl-F4 (yes, really). It will ask, "Export face gen data for all selected NPCs?" Tell it yes, it should do what you asked it to do. Wait--it will take a while.
 
@@ -65,22 +65,32 @@ The line above says that tigers and horses have an equal chance of being Minutem
 
 The two slashes starting the last line mean that it will be ignored. Take the two slashes out and some of the Minutemen will stay human. If you want all the Minutemen to be human (or any other race) set all the other numbers to 0 or take their lines out entirely. There are classes for all the major factions--Railroad, Brotherhood of Steel, raiders of different types, and so forth. 
 
+This means you can do things like set all the NPCs to human except the raiders, gunners, and other bad guys. Then you have a human world beset by furry hordes. Or set just the Institute to human--then you have the lone human enclave trying to recover from a furry world.
+
+    SetClassProb(CLASS_MACCREADY, 'FFOCheetahRace', 100);
+    SetClassProb(CLASS_PIPER, 'FFODeerRace', 100);
+    SetClassProb(CLASS_X688, 'FFOTigerRace', 100);
+
 There are also classes to keep related NPCs together--Piper and Nat, the Cabots, and Deacon's different instances. For consistency the rest of the companions have classes as well. By default there's a companion of each race.
 
     SetClassProb(CLASS_GHOUL, 'FFOSnekdogRace', 100);
 
 By default, Ghouls (not Feral Ghouls, the regular friendly type) are turned into Nightstalkers (snekdogs). If you want them to be a different race, as with any other class, replace 'FFOSnekdogRace' with the other race name, or set it to 0 or take out the line to leave ghouls as they are.
 
-All ghouls have to be turned into one furry race because of headgear.
+All ghouls have to be turned into a single furry race because of headgear.
 
     AssignNPCRace('MamaMurphy', 'FFOLionRace'); // Her hat is tailored to the lioness head
     AssignNPCRace('DLC04Mason', 'FFOHorseRace'); // I just like him this way
 
 Individual NPCs can be assigned races. Add as many lines here as you like. You need the NPC's editor ID, not the name you see in the game. 
 
+That's all you need to do to furrify your world with existing races.
+
 ## Level 3: But what about myyyy furries? I have furries too!
 
-If you made a furry race and want to include it in Furry Fallout, your furries can play too. You just have to provide a little information, is all. Keep scrolling down the script.
+If you made a furry race and want to include it in Furry Fallout, your furries can play too. By default, if your race is named in the class assignments above, some NPCs will be assigned to it. Random head parts, skin tones and tint layers, and morphs will be applied as defined in your race record.
+
+However, random assignment of all the customization options you provide doesn't necessarily produce good-looking NPCs. So you may want to provide a little extra information. Keep scrolling down the script to see the options.
 
     SkinLayerTranslation('Blaze Narrow', TL_MUZZLE);
     SkinLayerTranslation('Blaze Wide', TL_MUZZLE);
@@ -95,11 +105,46 @@ The furrifier will pick 0 or 1 option for each layer, so only one MUZZLE option,
 
 Not all NPCs need all the tint layers. Not all horses have blazes. So you can set the probability for each tint layer. Here, 60% of male and female horses will have blazes. (MALECHILD and FEMALECHILD are also options if you provide child races.)
 
+You can set the tint probability to 0% if you have a specialized layer that you don't want handed out automatically.
+
 By default everything is set to 100% so if you don't tailor the probabilities NPCs will get every layer.
 
     AddChildRace('FFOCheetahRace', 'FFOCheetahChildRace');
 
 If you provided children, you have to tell the furrifier which adult race the children go with.
 
-Headparts are chosen randomly, one of each type.
+    SetTintColors('FFOHyenaRace', MALE, TL_EAR, '|FFOFurBlack|FFOFurBlueBlack|');
+    SetTintColors('FFOLykaiosRace', FEMALE, TL_MUZZLE, '|FFOFurBlack|FFOFurBrownD|');
+
+You may have specialized tints in a tint layer that you don't want the furrifier to use randomly. If so, you can specify the colors that are allowed. Separate the color names with the vertical bar. 
+
+    ExcludeMorph('FFOFoxRace', MALE, 'Child');
+    ExcludeMorph('FFOFoxRace', MALE, 'Neck');
+
+You may have morphs that you don't want the furrifier to use. Here I was experimenting with a morph for thicker necks, but didn't like the results. 
+
+    SetMorphProbability('FFOHorseRace', MALE, 'Horse - Nose Size', 80, 0, 100, SKEW0);
+    SetMorphProbability('FFOHorseRace', MALE, 'Horse - Nose Shape', 80, 0, 100, EVEN);
+
+Morphs will be found and used randomly, one from each morph group, with a random strength (which means some NPCs won't look like they have it applied because the strength will be near 0). You can set a probability to have a group applied less often. In this example:
+
+* 80% of male horses have the Nose Shape morph applied. 
+* The strength will be picked randomly between 0 and 100%. If you have a morph that doesn't look good at the extremes, lower the top number.
+* The strength will be set with even probability across the range, so 1.0 is as likely to be chosen as 0.2. Other values are SKEW0, which weights the strength towards 0, so it's less likely the NPCs will have extreme values, and SKEW1, which makes it more likely that the strength will be at the extreme.
+
+    SetFaceMorph('FFOFoxRace', FEMALE, 'Ears - Full', 
+        {loc min} -0.25, -0.25, -0.25,  {rot min} 0, 0, 0, {scale min} -0.4,
+        {loc max} 0.25, 0.25, 0.25,  {rot max} 0, 0, 0, {scale max} 0.4);
+    SetFaceMorph('FFOFoxRace', FEMALE, 'Nose - Full', 
+        {loc min} 0, 0, -0.7,  {rot min} 0, 0, 0, {scale min} -0.2,
+        {loc max} 0, 0, 0,  {rot max} 0, 0, 0, {scale min} -0);
+
+Face morphs use the facebones mechanism to modify the head shape and they will be ignored completely if you don't specify them. That's because it's really easy to create deformed heads if you are just throwing random values at it.
+
+For morphs you do want the furrifier to use, like the fox ears here, name the Face Morph and then provide min/max values for all the elements--location, rotation, and scale. The furrifier will choose a random value in the range you provide.
+
+Headparts are chosen randomly, one of each type. 
+
+That's it!
+
 
