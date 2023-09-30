@@ -46,6 +46,13 @@ FO4 got really lazy when it came to generic NPCs--settlers, raiders, and so fort
 
 By default, semi-random races will be chosen for the NPCs. If you want them all to be a certain race, put the race name between quotes. The race name is the internal editor ID of the races, which you can find by scrolling down a bit. Note that case matters.
 
+    GHOUL_RACE = 'FFOSnekdogRace';
+    GHOUL_CHILD_RACE = 'FFOSnekdogChildRace';
+
+By default, Ghouls (not Feral Ghouls, the regular friendly type) are turned into Nightstalkers (snekdogs). If you want them to be a different race replace 'FFOSnekdogRace' with the other race name. 
+
+All ghouls have to be turned into a single furry race because of headgear.
+
 Scroll down a bit to see the next section.
 
 	SetClassProb(CLASS_MINUTEMEN, 'FFOLykaiosRace', 30);
@@ -72,12 +79,6 @@ This means you can do things like set all the NPCs to human except the raiders, 
     SetClassProb(CLASS_X688, 'FFOTigerRace', 100);
 
 There are also classes to keep related NPCs together--Piper and Nat, the Cabots, and Deacon's different instances. For consistency the rest of the companions have classes as well. By default there's a companion of each race.
-
-    SetClassProb(CLASS_GHOUL, 'FFOSnekdogRace', 100);
-
-By default, Ghouls (not Feral Ghouls, the regular friendly type) are turned into Nightstalkers (snekdogs). If you want them to be a different race, as with any other class, replace 'FFOSnekdogRace' with the other race name, or set it to 0 or take out the line to leave ghouls as they are.
-
-All ghouls have to be turned into a single furry race because of headgear.
 
     AssignNPCRace('MamaMurphy', 'FFOLionRace'); // Her hat is tailored to the lioness head
     AssignNPCRace('DLC04Mason', 'FFOHorseRace'); // I just like him this way
