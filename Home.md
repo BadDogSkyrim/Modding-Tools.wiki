@@ -26,6 +26,16 @@ That's it!
 
 * Creation Kit Fixes will also give you a "Show only active (*) forms" checkbox. Clicking this will eliminate a bunch of non-furry actors.
 
+**Errors and warnings you might see**
+
+    WARNING: Unknown tint type for <some race> <MALE/FEMALE/CHILD: <tint name>
+
+This means there's a furry race in your load order that has some tint layers the furrifier doesn't know what to do with. These won't be given to any of the NPCs, but everything will work.
+
+    WARNING: Have no template LL for <some NPC, <some class>, <FEMALE or MALE>
+
+This means the system would like to create a leveled list with more variety in it, but I haven't told it what should go in that list. These warnings can be ignored.
+
 ## Level 2: I want furries, but not your furries! Waaah!
 
 Yeah, ok, I got you. It's a little more work but not much, depending on exactly what you want to do. You need to edit a few easy parts of the script before running it. 
