@@ -1,10 +1,10 @@
-----WORK IN PROGRESS----DO NOT USE-----
-
-# Furiffication: How to do it
+# Furrification: How to do it
 
 These pages will tell you how to furrify your FO4 load order. There are three levels of complexity, but be warned that even the simplest requires you to have and use both FO4Edit and Creation Kit. So get those first and make sure they are running correctly.
 
 Oh, and you have to have a working installation of Furry Fallout (FFO) too, of course.
+
+Get the kit from the [Releases](https://github.com/BadDogSkyrim/Modding-Tools/releases) tab. Unpack into your "FO4Edit\Edit Scripts" folder.
 
 ## Level 1: I want furries! I want them now!
 
