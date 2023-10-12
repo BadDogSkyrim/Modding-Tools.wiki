@@ -124,6 +124,30 @@ You can set the tint probability to 0% if you have a specialized layer that you 
 
 By default everything is set to 100% so if you don't tailor the probabilities NPCs will get every layer.
 
+These are the defined tint layers:
+
+    TL_CHEEK_COLOR_LOWER
+    TL_CHEEK_COLOR
+    TL_CHIN
+    TL_EAR
+    TL_EYEBROW
+    TL_EYELINER
+    TL_EYESOCKET_LOWER
+    TL_EYESOCKET_UPPER
+    TL_FOREHEAD
+    TL_LIP_COLOR
+    TL_MASK
+    TL_MISC
+    TL_MUZZLE
+    TL_MUZZLE_STRIPE
+    TL_NECK
+    TL_NOSE
+    TL_OLD
+    TL_PAINT
+    TL_SKIN_TONE
+
+Use these and these only.
+
     AddChildRace('FFOCheetahRace', 'FFOCheetahChildRace');
 
 If you provided children, you have to tell the furrifier which adult race the children go with. If you _didn't_ provide children, you should define a child race to go with your adult race, so the furrifier doesn't leave them human.
@@ -131,7 +155,7 @@ If you provided children, you have to tell the furrifier which adult race the ch
     SetTintColors('FFOHyenaRace', MALE, TL_EAR, '|FFOFurBlack|FFOFurBlueBlack|');
     SetTintColors('FFOLykaiosRace', FEMALE, TL_MUZZLE, '|FFOFurBlack|FFOFurBrownD|');
 
-You may have specialized tints in a tint layer that you don't want the furrifier to use randomly. If so, you can specify the colors that are allowed. Separate the color names with the vertical bar. 
+You may have specialized tints in a tint layer that you don't want the furrifier to use randomly. If so, you can specify the colors that are allowed. Separate the color names with the vertical bar. The tint layers (TL_*) are predefined:
 
     ExcludeMorph('FFOFoxRace', MALE, 'Child');
     ExcludeMorph('FFOFoxRace', MALE, 'Neck');
