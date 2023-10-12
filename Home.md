@@ -24,9 +24,13 @@ That's it!
 
 * You can speed the process up by installing [F4 Creation Kit Fixes](https://www.nexusmods.com/fallout4/mods/51165?tab=description). If it crashes along the way, note where it left off and start it again from there.
 
-* Creation Kit Fixes will also give you a "Show only active (*) forms" checkbox. Clicking this will eliminate a bunch of non-furry actors.
+* Creation Kit Fixes will also give you a "Show only active (*) forms" checkbox. Don't click this--some heads have changed without changing the NPC.
 
 **Errors and warnings you might see**
+
+    Race not loaded: <some race name>
+
+Ignore this. It just means there are definitions in the script for races you don't have (and don't need to have).
 
     WARNING: Unknown tint type for <some race> <MALE/FEMALE/CHILD: <tint name>
 
@@ -38,9 +42,9 @@ This means the system would like to create a leveled list with more variety in i
 
 ## Level 2: I want furries, but not your furries! Waaah!
 
-Yeah, ok, I got you. It's a little more work but not much, depending on exactly what you want to do. You need to edit a few easy parts of the script before running it. 
+Yeah, ok, I got you. It's a little more work but not much (depending on exactly what you want to do). You need to edit a few easy parts of the script before running it. 
 
-FFO_Furrifier.pas in the text editor of your choice and change the following.
+Open "FFO_Furrifier.pas" in the text editor of your choice and change the following:
 
 `patchFileName := 'FFOPatch.esp' `
 
@@ -63,7 +67,7 @@ By default, Ghouls (not Feral Ghouls, the regular friendly type) are turned into
 
 All ghouls have to be turned into a single furry race because of headgear.
 
-Scroll down a bit to see the next section.
+Open "FFO_RaceProbabilities.pas" in the text editor of your choice and change race assignments. Scroll down until you see a bunch of lines like this:
 
 	SetClassProb(CLASS_MINUTEMEN, 'FFOLykaiosRace', 30);
 	SetClassProb(CLASS_MINUTEMEN, 'FFOFoxRace', 20);
@@ -122,7 +126,7 @@ By default everything is set to 100% so if you don't tailor the probabilities NP
 
     AddChildRace('FFOCheetahRace', 'FFOCheetahChildRace');
 
-If you provided children, you have to tell the furrifier which adult race the children go with.
+If you provided children, you have to tell the furrifier which adult race the children go with. If you _didn't_ provide children, you should define a child race to go with your adult race, so the furrifier doesn't leave them human.
 
     SetTintColors('FFOHyenaRace', MALE, TL_EAR, '|FFOFurBlack|FFOFurBlueBlack|');
     SetTintColors('FFOLykaiosRace', FEMALE, TL_MUZZLE, '|FFOFurBlack|FFOFurBrownD|');
