@@ -1,10 +1,26 @@
 # Furrification: How to do it
 
-These pages will tell you how to furrify your FO4 load order. There are three levels of complexity, but be warned that even the simplest requires you to have and use both FO4Edit and Creation Kit. So get those first and make sure they are running correctly.
+These pages will tell you how to furrify your FO4 load order. There are four levels of complexity, but be warned that everything after the first requires you to have and use both FO4Edit and Creation Kit. So get those first and make sure they are running correctly.
 
 Oh, and you have to have a working installation of Furry Fallout (FFO) too, of course.
 
 Get the kit from the [Releases](https://github.com/BadDogSkyrim/Modding-Tools/releases) tab. Unpack into your "FO4Edit\Edit Scripts" folder.
+
+## Level 0: I don't wanna think! I just want furries!
+
+As do we all. Here's how to do a simple install.
+
+1. Download and install Furry_Fallout.
+
+2. Enable the plugins you want:
+
+   1. **FurryFallout.esp** - always
+   1. **FurryFalloutDLC.esp** - if you have the DLCs
+   2. **FFO-Player-*.esp** - Enable ONE of the FFO-Player plugins, corresponding to the species you want to play. Don't enable any of them to stay human.
+   3. **FurryFalloutWorld.esp** - Enable if you want the Commonwealth to be a furry world--furry posters and statues, furry synths, ghouls, and supermutants.
+   4. **FurryFalloutWorldDLC.esp** - To make Far Harbor and NukaWorld furry.
+   5. If you want a furry world with all NPCs furry, download _either_ Furry_Fallout_NPCs (if you don't have the DLCs) or Furry_Fallout_DLC_NPCs (if you do have the DLCs). Enable the plugin.
+   6. If you want anatomically complete furries with full AAF support, download and install the NSFW pack. You'll also get some nudie magazines and other extras.
 
 ## Level 1: I want furries! I want them now!
 
