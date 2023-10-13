@@ -22,7 +22,7 @@ As do we all. Here's how to do a simple install.
    5. If you want a furry world with all NPCs furry, download _either_ Furry_Fallout_NPCs (if you don't have the DLCs) or Furry_Fallout_DLC_NPCs (if you do have the DLCs). Enable the plugin.
    6. If you want anatomically complete furries with full AAF support, download and install the NSFW pack. You'll also get some nudie magazines and other extras.
 
-## Level 1: I want furries! I want them now!
+## Level 1: I want my other mods to be furry! I hate humans!
 
 Okay, you just want to furrify your load order. Here's how. 
 
