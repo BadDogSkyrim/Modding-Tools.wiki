@@ -10,7 +10,7 @@ Get the kit from the [Releases](https://github.com/BadDogSkyrim/Modding-Tools/re
 
 As do we all. Here's how to do a simple install.
 
-1. Download and install Furry_Fallout.
+1. Download and install Furry_Fallout_Vn.m.
 
 2. Enable the plugins you want:
 
@@ -19,18 +19,45 @@ As do we all. Here's how to do a simple install.
    2. **FFO-Player-*.esp** - Enable ONE of the FFO-Player plugins, corresponding to the species you want to play. Don't enable any of them to stay human.
    3. **FurryFalloutWorld.esp** - Enable if you want the Commonwealth to be a furry world--furry posters and statues, furry synths, ghouls, and supermutants.
    4. **FurryFalloutWorldDLC.esp** - To make Far Harbor and NukaWorld furry.
-   5. If you want a furry world with all NPCs furry, download _either_ Furry_Fallout_NPCs (if you don't have the DLCs) or Furry_Fallout_DLC_NPCs (if you do have the DLCs). Enable the plugin.
-   6. If you want anatomically complete furries with full AAF support, download and install the NSFW pack. You'll also get some nudie magazines and other extras.
 
+1. If you want a furry world with all NPCs furry, download _either_ **Furry_Fallout_NPCs** (if you don't have the DLCs) _or_ **Furry_Fallout_DLC_NPCs** (if you do have the DLCs). Enable the plugin. You don't have to do this step if you plan to create your own furry patch for your load order.
+   1. Just to make things more complicated there are "LARGE" variants of each of the NPC files. These give you faces that have twice the resolution of the regular files, but they're huge and unless you're finicky you probably won't see the difference.
+2. If you want anatomically complete furries with full AAF support, download and install **Furry_Fallout_NSFW**. You'll also get some nudie magazines and other extras. This expects that you will run with a furry world.
+
+### Set up LOOT
+
+This is optional, but saves trouble down the road, especially if you're using Vortex. Vortex instructions:
+1. Double-click the FurryFallout.esp plugin.
+2. In the pane on the right, find the "Group" pulldown and change it to "Late Fixes & Changes".
+3. Either click "Sort Now" or make sure auto-sort is enabled.
+
+This makes sure the furry changes overwrite everything else. (MO users, do the equivalent in MO.)
+
+### A full load order
+
+A full load order might look like this:
+
+* Hud Framework
+* Workshop Framework
+* AAF
+* Canary Save File Monitor
+* AAF Themes
+* Sim Settlements, all chapters
+* As many animation collections as seems good to you
+* LooksMenu (V1.6.18 if using AAF)
+* Everyones Best Friend
+* Grasslands
+* Luxor's Summer
+* Furry Fallout, all plugins
 ## Level 1: I want my other mods to be furry! I hate humans!
 
-Okay, you just want to furrify your load order. Here's how. 
+Okay, you just want to furrify your entire load order. Here's how. 
 
-1. Start up FO4Edit. Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes.
+1. Start up FO4Edit. Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes. Do _not_ include the NPC plugins, if you have them. 
 
 2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier and let it run. Exit, saving the FFOPatch.esp that it created.
 
-3. Launch the Creation Kit. Load "FFOPatch.esp". Select "Actors" in the left pane of the Object Window. Select all NPCs. Click Ctrl-F4 (yes, really). It will ask, "Export face gen data for all selected NPCs?" Tell it yes, it should do what you asked it to do. Wait--it will take a while.
+3. Launch the Creation Kit. Load "FFOPatch.esp". Select "Actors" in the left pane of the Object Window. Select all NPCs. Click Ctrl-F4 (yes, really). It will ask, "Export face gen data for all selected NPCs?" Tell it yes, it should do what you asked it to do. Wait--it will take a while (like, an hour or more).
 
 4. If you use Mod Organizer, I'm assuming you know what you're doing. You probably want to run both xEdit and CK through MO, and you'll have to check that the generated files were put somewhere useful.
 
@@ -42,11 +69,9 @@ That's it!
 
 * Creation Kit Fixes will also give you a "Show only active (*) forms" checkbox. Don't click this--some heads have changed without changing the NPC.
 
+* You'll end up with giant-ass texture files that eat up your disk space. You can compress them in bulk with [IceStorm's Texture Toolbox](https://www.patreon.com/icestormng).
+
 **Errors and warnings you might see**
-
-    Race not loaded: <some race name>
-
-Ignore this. It just means there are definitions in the script for races you don't have (and don't need to have).
 
     WARNING: Unknown tint type for <some race> <MALE/FEMALE/CHILD: <tint name>
 
@@ -187,12 +212,14 @@ Morphs will be found and used randomly, one from each morph group, with a random
 * The strength will be picked randomly between 0 and 100%. If you have a morph that doesn't look good at the extremes, lower the top number.
 * The strength will be set with even probability across the range, so 1.0 is as likely to be chosen as 0.2. Other values are SKEW0, which weights the strength towards 0, so it's less likely the NPCs will have extreme values, and SKEW1, which makes it more likely that the strength will be at the extreme.
 
+```
     SetFaceMorph('FFOFoxRace', FEMALE, 'Ears - Full', 
         {loc min} -0.25, -0.25, -0.25,  {rot min} 0, 0, 0, {scale min} -0.4,
         {loc max} 0.25, 0.25, 0.25,  {rot max} 0, 0, 0, {scale max} 0.4);
     SetFaceMorph('FFOFoxRace', FEMALE, 'Nose - Full', 
         {loc min} 0, 0, -0.7,  {rot min} 0, 0, 0, {scale min} -0.2,
         {loc max} 0, 0, 0,  {rot max} 0, 0, 0, {scale min} -0);
+```
 
 Face morphs use the facebones mechanism to modify the head shape and they will be ignored completely if you don't specify them. That's because it's really easy to create deformed heads if you are just throwing random values at it.
 
