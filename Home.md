@@ -37,18 +37,20 @@ This makes sure the furry changes overwrite everything else. (MO users, do the e
 
 A full load order might look like this:
 
-* Hud Framework
-* Workshop Framework
-* AAF
-* Canary Save File Monitor
-* AAF Themes
-* Sim Settlements, all chapters
-* As many animation collections as seems good to you
-* LooksMenu (V1.6.18 if using AAF)
-* Everyones Best Friend
-* Grasslands
-* Luxor's Summer
-* Furry Fallout, all plugins
+	Hud Framework
+	Workshop Framework
+	AAF
+	Canary Save File Monitor
+	AAF Themes
+	Sim Settlements, all chapters
+	As many animation collections as seems good to you
+	LooksMenu (V1.6.18 if using AAF)
+	Everyones Best Friend
+	Grasslands
+	Luxor's Summer
+	ZaZ Extended Skeleton
+	Furry Fallout, all plugins
+
 ## Level 1: I want my other mods to be furry! I hate humans!
 
 Okay, you just want to furrify your entire load order. Here's how. 
