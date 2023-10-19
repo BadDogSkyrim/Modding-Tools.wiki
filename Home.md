@@ -150,11 +150,33 @@ If you made a furry race and want to include it in Furry Fallout, your furries c
 
 However, random assignment of all the customization options you provide doesn't necessarily produce good-looking NPCs. So you may want to provide a little extra information. Keep scrolling down the script to see the options.
 
+    SetHeadpartProb('FFODeerRace', MALE, HEADPART_MOUTH, 0); 
+    SetHeadpartProb('FFODeerRace', FEMALE, HEADPART_MOUTH, 0); 
+
+By default, one of each type of headpart, chosen randomly, will be assigned to each NPC. If you want the headparts to be assigned to only some NPCs, set the probability this way. Probabilities are 0-100. In this case, the mouth headpart is assigned on the race record, so the individual NPCs don't need it.
+
+Valid head parts are:
+
+    HEADPART_EYEBROWS
+    HEADPART_EYES
+    HEADPART_FACE
+    HEADPART_FACIAL_HAIR
+    HEADPART_HAIR
+    HEADPART_MISC 
+    HEADPART_SCAR
+
+One additional tweak for hair--some vanilla hair is too extreme to be handed out randomly, so it is excluded from consideration. You can exclude any such hair yourself too:
+
+    ExcludeHair('DLC03_HairMale47'); // Chemical Storm
+    ExcludeHair('HairMale44'); // Megaton
+
+Skin tints can be tailored too:
+
     SkinLayerTranslation('Blaze Narrow', TL_MUZZLE);
     SkinLayerTranslation('Blaze Wide', TL_MUZZLE);
     SkinLayerTranslation('Cap', TL_FOREHEAD);
 
-Skin tint layers have names which indicate how they're used. These lines tell the furrifier how they are used. Horses, for example can have wide or narrow blazes on their noses so both those options translate to the MUZZLE option in the furrifier. 
+Skin tint layers have names which indicate how they're used. These lines tell the furrifier how to apply them. Horses, for example can have wide or narrow blazes on their noses so both those options translate to the MUZZLE option in the furrifier. 
 
 The furrifier will pick 0 or 1 option for each layer, so only one MUZZLE option, one MASK option, and so forth. All layers except the skin tint are usually set up with the first color being no color so you can turn the option off in character customization, so the furrifier won't pick the first option if it's trying to set a color.
 
@@ -226,8 +248,6 @@ Morphs will be found and used randomly, one from each morph group, with a random
 Face morphs use the facebones mechanism to modify the head shape and they will be ignored completely if you don't specify them. That's because it's really easy to create deformed heads if you are just throwing random values at it.
 
 For morphs you do want the furrifier to use, like the fox ears here, name the Face Morph and then provide min/max values for all the elements--location, rotation, and scale. The furrifier will choose a random value in the range you provide.
-
-Headparts are chosen randomly, one of each type. 
 
 That's it!
 
