@@ -23,7 +23,6 @@ As do we all. Here's how to do a simple install.
    4. **FurryFalloutWorldDLC.esp** - To make Far Harbor and NukaWorld furry.
 
 1. If you want a furry world with all NPCs furry, download _either_ **Furry_Fallout_NPCs** (if you don't have the DLCs) _or_ **Furry_Fallout_DLC_NPCs** (if you do have the DLCs). Enable the plugin. You don't have to do this step if you plan to create your own furry patch for your load order.
-   1. Just to make things more complicated there are "LARGE" variants of each of the NPC files. These give you faces that have twice the resolution of the regular files, but they're huge and unless you're finicky you probably won't see the difference.
 2. If you want anatomically complete furries with full AAF support, download and install **Furry_Fallout_NSFW**. You'll also get some nudie magazines and other extras. This expects that you will run with a furry world.
 
 ### Set up LOOT
