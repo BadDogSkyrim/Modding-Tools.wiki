@@ -10,6 +10,8 @@ Get the kit from the [Releases](https://github.com/BadDogSkyrim/Modding-Tools/re
 
 As do we all. Here's how to do a simple install.
 
+1. Download and install CBBE. It's needed for the female armor meshes--without it female clothes and armor that show skin will look weird.
+
 1. Download and install Furry_Fallout_Vn.m.
 
 2. Enable the plugins you want:
