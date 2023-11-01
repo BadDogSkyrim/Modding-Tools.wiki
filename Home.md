@@ -121,7 +121,7 @@ Open "FFO_RaceProbabilities.pas" in the text editor of your choice and change ra
 	SetClassProb(CLASS_MINUTEMEN, 'FFOCheetahRace', 20);
 	SetClassProb(CLASS_MINUTEMEN, 'FFOHorseRace', 40);
 	SetClassProb(CLASS_MINUTEMEN, 'FFODeerRace', 20);
-	// SetClassProb(CLASS_BOS, 'FFOHumanRace', 10);
+	// SetClassProb(CLASS_MINUTEMEN, 'HumanRace', 10);
         ... etc ...
 
 This next long section defines the furry races that NPCs will turn into. By default, non-combatants (settlers, city people, Institute) are more likely to be prey animals and fighters, good or bad, are more likely to be predators or horses. But you can change that.
@@ -221,7 +221,7 @@ If you provided children, you have to tell the furrifier which adult race the ch
     SetTintColors('FFOHyenaRace', MALE, TL_EAR, '|FFOFurBlack|FFOFurBlueBlack|');
     SetTintColors('FFOLykaiosRace', FEMALE, TL_MUZZLE, '|FFOFurBlack|FFOFurBrownD|');
 
-You may have specialized tints in a tint layer that you don't want the furrifier to use randomly. If so, you can specify the colors that are allowed. Separate the color names with the vertical bar. The tint layers (TL_*) are predefined:
+You may have specialized tints in a tint layer that you don't want the furrifier to use randomly. If so, you can specify the colors that are allowed. Separate the color names with the vertical bar. 
 
     ExcludeMorph('FFOFoxRace', MALE, 'Child');
     ExcludeMorph('FFOFoxRace', MALE, 'Neck');
