@@ -12,7 +12,7 @@ As do we all. Here's how to do a simple install.
 
 1. Download and install CBBE. It's needed for the female armor meshes--without it female clothes and armor that show skin will look weird.
 
-1. Download and install Furry_Fallout_Vn.m.
+1. Download and install Furry_Fallout_Vn.m. If you want other races -- dogs, dinosaurs, sharks, or proto-argonians -- install those mods too. If you want any other non-human race, scroll down to see how to customize them.
 
 2. Enable the plugins you want:
 
@@ -21,9 +21,12 @@ As do we all. Here's how to do a simple install.
    2. **FFO-Player-*.esp** - Enable ONE of the FFO-Player plugins, corresponding to the species you want to play. Don't enable any of them to stay human.
    3. **FurryFalloutWorld.esp** - Enable if you want the Commonwealth to be a furry world--furry posters and statues, furry synths, ghouls, and supermutants.
    4. **FurryFalloutWorldDLC.esp** - To make Far Harbor and NukaWorld furry.
+   5. **FurryFalloutOutfits.esp** - To put paws and hooves on some of the outfits.
 
 1. If you want a furry world with all NPCs furry, download _either_ **Furry_Fallout_NPCs** (if you don't have the DLCs) _or_ **Furry_Fallout_DLC_NPCs** (if you do have the DLCs). Enable the plugin. You don't have to do this step if you plan to create your own furry patch for your load order.
 2. If you want anatomically complete furries with full AAF support, download and install **Furry_Fallout_NSFW**. You'll also get some nudie magazines and other extras. This expects that you will run with a furry world.
+
+FurryFalloutOutfits can be used with or without a furry world. It's a work in progress-only a few outfits are covered so far. When complete male and female furries will have paws or hooves even when clothed, and female furries will support dismemberment.
 
 ### Set up LOOT
 
@@ -113,6 +116,8 @@ All ghouls have to be turned into a single furry race because of headgear.
 
 Open "FFO_RaceProbabilities.pas" in the text editor of your choice and change race assignments. Scroll down until you see a bunch of lines like this:
 
+        SetClassProb(CLASS_PLAYER, 'FFOCheetahRace', 100);
+
 	SetClassProb(CLASS_MINUTEMEN, 'FFOLykaiosRace', 30);
 	SetClassProb(CLASS_MINUTEMEN, 'FFOFoxRace', 20);
 	SetClassProb(CLASS_MINUTEMEN, 'FFOHyenaRace', 10);
@@ -126,7 +131,9 @@ Open "FFO_RaceProbabilities.pas" in the text editor of your choice and change ra
 
 This next long section defines the furry races that NPCs will turn into. By default, non-combatants (settlers, city people, Institute) are more likely to be prey animals and fighters, good or bad, are more likely to be predators or horses. But you can change that.
 
-The line above says that tigers and horses have an equal chance of being Minutemen; foxes are half as likely, and hyenas are half as likely as foxes. You don't have to make sure the numbers add up to 100, but if this is too confusing just make sure they do and you can treat them as percentages.
+The first line above says the player will be a cheetah. You can do this _or_ use the FFO-Player-Cheetah.esp, but setting the player race in the furrifier works with any race. Not only will this set the player's race, but every NPC in the player's family will be set to that race. 
+
+The next lines say that tigers and horses have an equal chance of being Minutemen; foxes are half as likely, and hyenas are half as likely as foxes. You don't have to make sure the numbers add up to 100, but if this is too confusing just make sure they do and you can treat them as percentages.
 
 The two slashes starting the last line mean that it will be ignored. Take the two slashes out and some of the Minutemen will stay human. If you want all the Minutemen to be human (or any other race) set all the other numbers to 0 or take their lines out entirely. There are classes for all the major factions--Railroad, Brotherhood of Steel, raiders of different types, and so forth. 
 
