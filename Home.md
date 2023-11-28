@@ -59,7 +59,7 @@ A full load order might look like this:
 
 Okay, you just want to furrify your entire load order. Here's how. 
 
-1. Start up FO4Edit. Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes. Do _not_ include the NPC plugins, if you have them. 
+1. Start up FO4Edit64 (it has to be the 64-bit version). Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes. Do _not_ include the NPC plugins, if you have them. 
 
 2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier and let it run. Exit, saving the FFOPatch.esp that it created.
 
