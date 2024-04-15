@@ -1,6 +1,6 @@
 # Furrification: How to do it
 
-These pages will tell you how to furrify your FO4 load order. There are four levels of complexity, but be warned that everything after the first requires you to have and use both FO4Edit and Creation Kit. So get those first and make sure they are running correctly.
+These pages will tell you how to furrify your FO4 load order. There are four levels of complexity, but be warned that everything after the first requires you to have and use both xEdit and Creation Kit. So get those first and make sure they are running correctly.
 
 Oh, and you have to have a working installation of Furry Fallout (FFO) too, of course.
 
@@ -12,21 +12,11 @@ As do we all. Here's how to do a simple install.
 
 1. Download and install CBBE. It's needed for the female armor meshes--without it female clothes and armor that show skin will look weird.
 
-1. Download and install Furry_Fallout_Vn.m. If you want other races -- dogs, dinosaurs, sharks, or proto-argonians -- install those mods too. If you want any other non-human race, scroll down to see how to customize them.
+1. Download and install Furry_Fallout from [Nexus](https://www.nexusmods.com/fallout4/mods/80471). If you want other races -- dogs, dinosaurs, sharks, or proto-argonians -- install those mods too. If you want any other non-human race, scroll down to see how to customize them.
 
-2. Enable the plugins you want:
+1. If you want a furry world with all NPCs furry, install **Furry_Fallout_NPCs**. If you have the DLCs (you need them all) also install **Furry_Fallout_DLC_NPCs**. You don't have to do this step if you plan to create your own furry patch for your load order.
 
-   1. **FurryFallout.esp** - always
-   1. **FurryFalloutDLC.esp** - if you have the DLCs
-   2. **FFO-Player-*.esp** - Enable ONE of the FFO-Player plugins, corresponding to the species you want to play. Don't enable any of them to stay human.
-   3. **FurryFalloutWorld.esp** - Enable if you want the Commonwealth to be a furry world--furry posters and statues, furry synths, ghouls, and supermutants.
-   4. **FurryFalloutWorldDLC.esp** - To make Far Harbor and NukaWorld furry.
-   5. **FurryFalloutOutfits.esp** - To put paws and hooves on some of the outfits.
-
-1. If you want a furry world with all NPCs furry, download _either_ **Furry_Fallout_NPCs** (if you don't have the DLCs) _or_ **Furry_Fallout_DLC_NPCs** (if you do have the DLCs). Enable the plugin. You don't have to do this step if you plan to create your own furry patch for your load order.
-2. If you want anatomically complete furries with full AAF support, download and install **Furry_Fallout_NSFW**. You'll also get some nudie magazines and other extras. This expects that you will run with a furry world.
-
-FurryFalloutOutfits can be used with or without a furry world. It's a work in progress-only a few outfits are covered so far. When complete male and female furries will have paws or hooves even when clothed, and female furries will support dismemberment.
+2. If you want anatomically complete furries with full AAF support, download and install the [NSFW addon](https://www.nexusmods.com/fallout4/mods/80528). You'll also get some nudie magazines and other extras if you load the "Furry World" option. This requires AAF (Advanced Automation Framework).
 
 ### Set up LOOT
 
@@ -57,9 +47,11 @@ A full load order might look like this:
 
 ## Level 1: I want my other mods to be furry! I hate humans!
 
-Okay, you just want to furrify your entire load order. Here's how. 
+Okay, that means you want to furrify your entire load order. Here's how. When you're done, you'll have a single patch which covers everything. If you change your load order, you rebuild the patch.
 
-1. Start up FO4Edit64 (it has to be the 64-bit version). Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes. Do _not_ include the NPC plugins, if you have them. 
+You need Creation Kit and xEdit V4.1.5b or later, available from the [xEdit Discord](https://discord.com/channels/471930020454072348/518048160526893057)
+
+1. Start up xEdit64 (it has to be the 64-bit version). Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes. Do _not_ include the NPC plugins, if you have them. 
 
 2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier and let it run. Exit, saving the FFOPatch.esp that it created.
 
@@ -117,7 +109,6 @@ All ghouls have to be turned into a single furry race because of headgear.
 Open "FFO_RaceProbabilities.pas" in the text editor of your choice and change race assignments. Scroll down until you see a bunch of lines like this:
 
         SetClassProb(CLASS_PLAYER, 'FFOCheetahRace', 100);
-
 	SetClassProb(CLASS_MINUTEMEN, 'FFOLykaiosRace', 30);
 	SetClassProb(CLASS_MINUTEMEN, 'FFOFoxRace', 20);
 	SetClassProb(CLASS_MINUTEMEN, 'FFOHyenaRace', 10);
