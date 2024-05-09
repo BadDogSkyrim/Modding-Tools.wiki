@@ -49,11 +49,11 @@ A full load order might look like this:
 
 Okay, that means you want to furrify your entire load order. Here's how. When you're done, you'll have a single patch which covers everything. If you change your load order, you rebuild the patch.
 
-You need Creation Kit and xEdit V4.1.5b or later, available from the [xEdit Discord](https://discord.com/channels/471930020454072348/518048160526893057)
+You need Creation Kit and xEdit V4.1.5b or later, available from [Nexus](https://www.nexusmods.com/fallout4/mods/2737).
 
-1. Start up xEdit64 (it has to be the 64-bit version). Select your entire load order up to and including FurryFallout, and FurryFalloutDLC if you have the DLCs. These should be the last non-furry plugins in your load order. If not you probably did something wrong and should review the FFO installation notes. Do _not_ include the NPC plugins, if you have them. 
+1. Start up xEdit64 (it has to be the 64-bit version). xEdit selects all enabled plugins by default; that's probably what you want. If FFO's NPC plugins are in your load order, only NPCs from other mods will go into your patch and running facegen will be fast. The furry plugins should be last in your load order--nothing after them will be furrifed.
 
-2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier and let it run. Exit, saving the FFOPatch.esp that it created.
+2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier. It will give you a dialog with a few options--take the defaults and let it run. Exit, saving the FFOPatch.esp that it created.
 
 3. Launch the Creation Kit. Load "FFOPatch.esp". Select "Actors" in the left pane of the Object Window. Select all NPCs. Click Ctrl-F4 (yes, really). It will ask, "Export face gen data for all selected NPCs?" Tell it yes, it should do what you asked it to do. Wait--it will take a while (like, an hour or more).
 
@@ -63,21 +63,30 @@ You need Creation Kit and xEdit V4.1.5b or later, available from the [xEdit Disc
 
 That's it!
 
-* You can speed the process up by installing [F4 Creation Kit Fixes](https://www.nexusmods.com/fallout4/mods/51165?tab=description). If it crashes along the way, note where it left off and start it again from there.
+**Options Dialog**
+
+* Plugin name: Name of your new plugin.
+* Patch: Either the whole load order, or you select the NPCs you want in the left pane and it furrifies only those.
+* Races: Either use the race assignments in the furrifier (which can be changed--see below) or force all NPCs to be the race you name.
+* Ghouls: You can furrify ghouls or not. If you do, you can decide which race to use as the ghoul's furry race.
+
+**Notes**
+
+* If you furrify your whole load order, the furrifier will also create extra NPCs for more variety. 
+
+* If you do not include the Furry Fallout NPC plugins in your load order, you'll get one plugin that furrifies everything. It will take longer to run facegen but saves a slot in your load order. If you just want to furrify a few mods and leave the rest human, just load those mods into xEdit.
+
+* You can speed the process up by installing [Creation Kit Platform](https://www.nexusmods.com/fallout4/mods/51165). If it crashes along the way, note where it left off and start it again from there.
 
 * Creation Kit Fixes will also give you a "Show only active (*) forms" checkbox. Don't click this--some heads have changed without changing the NPC.
 
-* You'll end up with giant-ass texture files that eat up your disk space. You can compress them in bulk with [IceStorm's Texture Toolbox](https://www.patreon.com/icestormng).
+* You may end up with giant-ass texture files that eat up your disk space, if you're not using the CK Platform. You can compress them in bulk with [IceStorm's Texture Toolbox](https://www.patreon.com/icestormng).
 
 **Errors and warnings you might see**
 
     WARNING: Unknown tint type for <some race> <MALE/FEMALE/CHILD: <tint name>
 
 This means there's a furry race in your load order that has some tint layers the furrifier doesn't know what to do with. These won't be given to any of the NPCs, but everything will work.
-
-    WARNING: Have no template LL for <some NPC, <some class>, <FEMALE or MALE>
-
-This means the system would like to create a leveled list with more variety in it, but I haven't told it what should go in that list. These warnings can be ignored.
 
 ## Level 2: I want furries, but not your furries! Waaah!
 
