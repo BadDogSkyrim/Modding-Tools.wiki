@@ -4,8 +4,6 @@ These pages will tell you how to furrify your FO4 load order. There are four lev
 
 Oh, and you have to have a working installation of Furry Fallout (FFO) too, of course.
 
-Get the kit from the [Releases](https://github.com/BadDogSkyrim/Modding-Tools/releases) tab. Unpack into your "FO4Edit\Edit Scripts" folder.
-
 ## Level 0: I don't wanna think! I just want furries!
 
 As do we all. Here's how to do a simple install.
@@ -47,11 +45,13 @@ A full load order might look like this:
 
 ## Level 1: I want my other mods to be furry! I hate humans!
 
-Okay, that means you want to furrify your entire load order. Here's how. When you're done, you'll have a single patch which covers everything. If you change your load order, you rebuild the patch.
+Okay, so the simplest way to do this is to furrify your entire load order. Here's how. When you're done, you'll have a single patch which covers everything. If you change your load order, you rebuild the patch.
 
 You need Creation Kit and xEdit V4.1.5b or later, available from [Nexus](https://www.nexusmods.com/fallout4/mods/2737).
 
-1. Start up xEdit64 (it has to be the 64-bit version). xEdit selects all enabled plugins by default; that's probably what you want. If FFO's NPC plugins are in your load order, only NPCs from other mods will go into your patch and running facegen will be fast. The furry plugins should be last in your load order--nothing after them will be furrifed.
+You also need to get FFO_Furrifier.zip from the [Releases](https://github.com/BadDogSkyrim/Modding-Tools/releases) tab. Unpack into your "FO4Edit\Edit Scripts" folder.
+
+1. Start up xEdit64 (it has to be the 64-bit version). xEdit selects all enabled plugins by default; that's probably what you want. If FFO's NPC plugins are in your load order, only NPCs from other mods will go into your patch and running facegen will be faster. The furry plugins should be last in your load order--nothing after them will be furrifed. If you want to minimize plugins, don't include FFO's NPC plugins and you'll get one plugin for everything.
 
 2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier. It will give you a dialog with a few options--take the defaults and let it run. Exit, saving the FFOPatch.esp that it created.
 
