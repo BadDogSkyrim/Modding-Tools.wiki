@@ -1,6 +1,6 @@
 # Furrification: How to do it
 
-These pages will tell you how to furrify your FO4 load order. There are four levels of complexity, but be warned that everything after the first requires you to have and use both xEdit and Creation Kit. So get those first and make sure they are running correctly.
+This page will tell you how to furrify your FO4 load order. There are four levels of complexity, but be warned that everything after the first requires you to have and use both xEdit and Creation Kit. So get those first and make sure they are running correctly.
 
 Oh, and you have to have a working installation of Furry Fallout (FFO) too, of course.
 
@@ -8,7 +8,7 @@ Oh, and you have to have a working installation of Furry Fallout (FFO) too, of c
 
 As do we all. Here's how to do a simple install.
 
-1. Download and install CBBE. It's needed for the female armor meshes--without it female clothes and armor that show skin will look weird.
+1. Download and install CBBE and BodyTalk. CBBE is needed for the female armor meshes--without it female clothes and armor that show skin will look weird. BodyTalk has similar fixes for the male body.
 
 1. Download and install Furry_Fallout from [Nexus](https://www.nexusmods.com/fallout4/mods/80471). If you want other races -- dogs, dinosaurs, sharks, or proto-argonians -- install those mods too. If you want any other non-human race, scroll down to see how to customize them.
 
@@ -51,7 +51,7 @@ You need Creation Kit and xEdit V4.1.5b or later, available from [Nexus](https:/
 
 You also need to get FFO_Furrifier.zip from the [Releases](https://github.com/BadDogSkyrim/Modding-Tools/releases) tab. Unpack into your "FO4Edit\Edit Scripts" folder.
 
-1. Start up xEdit64 (it has to be the 64-bit version). xEdit selects all enabled plugins by default; that's probably what you want. If FFO's NPC plugins are in your load order, only NPCs from other mods will go into your patch and running facegen will be faster. The furry plugins should be last in your load order--nothing after them will be furrifed. If you want to minimize plugins, don't include FFO's NPC plugins and you'll get one plugin for everything.
+1. Start up xEdit64 (it has to be the 64-bit version). xEdit selects all enabled plugins by default; that's probably what you want. If FFO's NPC plugins are in your load order, only non-vanilla NPCs will go into your patch and running facegen will be faster. The furry plugins should be last in your load order--nothing after them will be furrifed. If you want to minimize plugins, don't include FFO's NPC plugins and you'll get one plugin for everything.
 
 2. Right-click in the left pane and select "Apply Script...". Pick FFO_Furrifier. It will give you a dialog with a few options--take the defaults and let it run. Exit, saving the FFOPatch.esp that it created.
 
@@ -68,19 +68,21 @@ That's it!
 * Plugin name: Name of your new plugin.
 * Patch: Either the whole load order, or you select the NPCs you want in the left pane and it furrifies only those.
 * Races: Either use the race assignments in the furrifier (which can be changed--see below) or force all NPCs to be the race you name.
-* Ghouls: You can furrify ghouls or not. If you do, you can decide which race to use as the ghoul's furry race.
+* Ghouls: You can furrify ghouls or not. If you do, you can decide which race to use as the ghoul's furry race. All ghouls have to be turned into a single furry race because of headgear.
+* Extra NPCs: Bethesda really cut corners on creating NPCs. There are only a few variants of raiders, Diamond City guards, and other groups. It's really obvious when everybody is furry. This option creates a bunch more variants so you're not looking at the same few faces all the time.
+* Debugging: Only use it if you're reporting a bug.
 
 **Notes**
-
-* If you furrify your whole load order, the furrifier will also create extra NPCs for more variety. 
 
 * If you do not include the Furry Fallout NPC plugins in your load order, you'll get one plugin that furrifies everything. It will take longer to run facegen but saves a slot in your load order. If you just want to furrify a few mods and leave the rest human, just load those mods into xEdit.
 
 * You can speed the process up by installing [Creation Kit Platform](https://www.nexusmods.com/fallout4/mods/51165). If it crashes along the way, note where it left off and start it again from there.
 
-* Creation Kit Fixes will also give you a "Show only active (*) forms" checkbox. Don't click this--some heads have changed without changing the NPC.
+* Creation Kit Fixes will also give you a "Show only active (*) forms" checkbox. This is probably safe to use and speeds things up a bit. If you find some human heads in your game you can run again without it.
 
 * You may end up with giant-ass texture files that eat up your disk space, if you're not using the CK Platform. You can compress them in bulk with [IceStorm's Texture Toolbox](https://www.patreon.com/icestormng).
+
+* In addition to the Furry Fallout races, the furrifier knows about and will assign a few other races out of the box: the [Selachii shark race](https://www.nexusmods.com/fallout4/mods/60360), [Canine races](https://www.nexusmods.com/fallout4/mods/75945), [Proto-Argonian race](https://www.nexusmods.com/fallout4/mods/67632), and [Dinosaur races](https://www.nexusmods.com/fallout4/mods/72817).
 
 **Errors and warnings you might see**
 
@@ -91,29 +93,6 @@ This means there's a furry race in your load order that has some tint layers the
 ## Level 2: I want furries, but not your furries! Waaah!
 
 Yeah, ok, I got you. It's a little more work but not much (depending on exactly what you want to do). You need to edit a few easy parts of the script before running it. 
-
-Open "FFO_Furrifier.pas" in the text editor of your choice and change the following:
-
-`patchFileName := 'FFOPatch.esp' `
-
-If you want to change the name of the generated patch file, edit the string between the quote marks.
-
-`USE_SELECTION = FALSE;`
-
-By default, the script will furrify your whole load order. If you want to just furrify selected NPCs, change FALSE to TRUE.
-
-FO4 got really lazy when it came to generic NPCs--settlers, raiders, and so forth. You get about 5 faces and that's it. When furrifying your entire load order this script will generate extra NPC faces and put them in the lists so you have more variety. It won't do that if you're just furrifying selected NPCs.
-
-`TARGET_RACE = ''; `
-
-By default, semi-random races will be chosen for the NPCs. If you want them all to be a certain race, put the race name between quotes. The race name is the internal editor ID of the races, which you can find by scrolling down a bit. Note that case matters.
-
-    GHOUL_RACE = 'FFOSnekdogRace';
-    GHOUL_CHILD_RACE = 'FFOSnekdogChildRace';
-
-By default, Ghouls (not Feral Ghouls, the regular friendly type) are turned into Nightstalkers (snekdogs). If you want them to be a different race replace 'FFOSnekdogRace' with the other race name. 
-
-All ghouls have to be turned into a single furry race because of headgear.
 
 Open "FFO_RaceProbabilities.pas" in the text editor of your choice and change race assignments. Scroll down until you see a bunch of lines like this:
 
@@ -195,7 +174,7 @@ Not all NPCs need all the tint layers. Not all horses have blazes. So you can se
 
 You can set the tint probability to 0% if you have a specialized layer that you don't want handed out automatically.
 
-By default everything is set to 100% so if you don't tailor the probabilities NPCs will get every layer.
+By default everything is set to 100% so if you don't tailor the probabilities NPCs will get every layer. BUT, to prevent stupidly patterned NPCs, only three layers will be given to any one NPC.
 
 These are the defined tint layers:
 
