@@ -47,7 +47,7 @@ A full load order might look like this:
 
 Okay, so the simplest way to do this is to furrify your entire load order. Here's how. When you're done, you'll have a single patch which covers everything. If you change your load order, you rebuild the patch.
 
-You need Creation Kit and xEdit V4.1.5b or later, available from [Nexus](https://www.nexusmods.com/fallout4/mods/2737).
+You need Creation Kit and xEdit V4.1.5f or later, available from [Nexus](https://www.nexusmods.com/fallout4/mods/2737). MAKE SURE OF YOUR VERSION! Older versions will have subtle bugs in how they operate.
 
 You also need to get FFO_Furrifier.zip from the [Releases](https://github.com/BadDogSkyrim/Modding-Tools/releases) tab. Unpack into your "FO4Edit\Edit Scripts" folder.
 
