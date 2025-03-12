@@ -1,4 +1,4 @@
-# Furrification: How to do it
+# Fallout 4 Furrification: How to do it
 
 This page will tell you how to furrify your FO4 load order. There are four levels of complexity, but be warned that everything after the first requires you to have and use both xEdit and Creation Kit. So get those first and make sure they are running correctly.
 
