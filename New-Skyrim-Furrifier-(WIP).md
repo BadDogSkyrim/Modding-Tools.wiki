@@ -40,9 +40,25 @@ I'm planning a new scheme for furrifying Skyrim. My idea is to follow the FO4 fu
 
 * Most tint layers can only be defined once ("Skin Tone", "Cheek Color"). A few can have multiple definitions ("Paint", "Dirt", "". The "" layer name is used for special layers that should not be generally assigned, such as Blackblood tattoos). For these layers, chargen provides a slider to choose which one you want. When a race provides more face tint layers than Skyrim allows for, some can be added as "Dirt" layers just so the user can access them. The furrifier allows these layers to be defined as tint layers so they can be used in furrification.
 
+* Paint and Dirt layers will only be added if they are defined in the base NPC. There should probably be some mechanism for matching vanilla to furry, at least for paint.
+
 # Armor
 
-Furry races do not use the "RNAM - Armor Race" mechanism.
+Furry races do not use the "RNAM - Armor Race" mechanism. Instead they depend on the armor itself being furrified so that canines, felines, ungulates, avians, mustelids, etc an each use a different armor variant. Generally only headgear needs to be furrified but gloves may be furrified as well.
+
+* New AA records are defined for furry races. The Armor (ARMO) record is overridden to add any furry AA records but vanilla AA records are not removed. This means any changes to armor records made by other mods will be preserved.
+
+* By default, the Khajiit AA is treated as the furry variant for an armor. So the furrified race is added to the Khajiit AA and removed from all the rest.
+
+* If a more specific AA is defined for a race, it is used. Races can be assigned classes: DOG, CAT, UNG (ungulate), ARG (argonian). For headgear the main difference is muzzle size and shape, so these cover the main differentiators. 
+
+* The AA variant may be found by assigning it in the furrifier explicitly. Or it may be found by name: ClothesCirclet01 vs. YA_ClothesCirclet01_DOG.
+
+* The AA variants themselves are found in their own ESP so they can be used by any race. (Which is another slot in the load order. It would be possible to copy the entire record into the patch ESP. Is that worth it?)
+
+# Furry World
+
+As in FO4, the furrified world objects are in their own ESP which has to be enabled separately.
 
 # Headpart labels
 
