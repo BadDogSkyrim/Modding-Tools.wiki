@@ -56,7 +56,7 @@ Furry races do not use the "RNAM - Armor Race" mechanism. Instead they depend on
 
 * The AA variants themselves are found in their own ESP so they can be used by any race. (Which is another slot in the load order. It would be possible to copy the entire record into the patch ESP. Is that worth it?)
 
-Issue: To make a furry armor addon findable, it has to have a name associated with the armor. Cases to cover:
+**_Issue: To make a furry armor addon findable, it has to have a name associated with the armor_**. Cases to cover:
 
 * The armor covers one bodypart and there's only one using a set of armor addons. Base case.
 * Two or more armors use (some of) the same armor addons. Then when we furrify the second armor we find, we need to notice that there's already a furry variant for our target race and just add that to the second armor. 
@@ -66,7 +66,7 @@ OPTION: Use the name of the armor addon of the vanilla race being furrified. So 
 
 If the armor covers multiple bodyparts, this now isn't a problem. ArmorNightingale with NightingaleGlovesAA would furrify to YA_NightingaleGlovesAA_DOG, so there's no conflict with YA_NightingaleHoodAA_DOG.
 
-BUT how does the modder know how to name their variants? If I have a YALionRace variant it should be called YA_BladesHelmetAA_CAT. But then what if I furrify Orcs to Lions? The Orc race is on BladesHelmetOrcAA. But if I furrify HighElves to Lions, they're on BladesHelmetAA. So I can't depend on the AA holding the vanilla race to determine the root name for the furry variant. Maybe just pick the shortest, and the alphabetically first if there's more than one shortest.
+BUT how does the modder know how to name their variants? If I have a YALionRace variant it should be called YA_BladesHelmetAA_CAT. But then what if I furrify Orcs to Lions? The Orc race is on BladesHelmetOrcAA. But if I furrify HighElves to Lions, they're on BladesHelmetAA. So I can't depend on the AA holding the vanilla race to determine the root name for the furry variant. Maybe just pick the shortest name from the addons covering the target bodypart, and the alphabetically first if there's more than one shortest.
 
 OPTION: The name of the armor can be used. ArmorBladesHelment -> YA_ArmorBladesHelmet_DOG. But what if another armor uses the same armor addon? Then ArmorBladesHelmetBlue has to somehow map to the same YA_ArmorBladesHelmet_DOG. Could be that when we create the variant we note that BladesHelmetAA has been furrified as YA_ArmorBladesHelmet_DOG (and _CAT, etc). Then when furrifying the "Blue" variant of the armor, look at each armor addon, determine whether it is overridden with furry variants, and add all the furry variants to the armor. Downside is now the name of the furry addon reflects one armor but not the other.
 
