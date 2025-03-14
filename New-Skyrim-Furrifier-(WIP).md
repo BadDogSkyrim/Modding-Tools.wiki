@@ -50,7 +50,7 @@ Furry races do not use the "RNAM - Armor Race" mechanism. Instead they depend on
 
 * By default, the Khajiit AA is treated as the furry variant for an armor. So the furrified race is added to the Khajiit AA and removed from all the rest.
 
-* If a more specific AA is defined for a race, it is used. Races can be assigned classes: DOG, CAT, UNG (ungulate), ARG (argonian). For headgear the main difference is muzzle size and shape, so these cover the main differentiators. 
+* If a more specific AA is defined for a race, it is used. Races can be assigned classes: DOG, CAT, UNG (ungulate), ARG (argonian). For headgear the main difference is muzzle size and shape, so these cover the main differentiators. Classes can also be used as a substitute for the full race name, e.g. "LYK" instead of "LykaiosRace". 
 
 * The AA variant may be found by assigning it in the furrifier explicitly. Or it may be found by name: ClothesCirclet01 vs. YA_ClothesCirclet01_DOG.
 
