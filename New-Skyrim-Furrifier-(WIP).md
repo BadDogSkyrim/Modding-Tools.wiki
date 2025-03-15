@@ -50,7 +50,7 @@ Furry races do not use the "RNAM - Armor Race" mechanism. Instead they depend on
 
 * By default, the Khajiit AA is treated as the furry variant for an armor. This is generally correct for headgear. So the furrified race is added to the Khajiit AA and removed from all the rest.
 
-* If a more specific AA is defined for a race, it is used. The AA is found by name, following the pattern "YA_XXX_YYY" where XXX is the name of an existing armor addon and YYY is the name or class of the furry race. XXX should be the name of an existing armor addon; the furry addon will replace it everywhere. 
+* If a more specific AA is defined for a race, it is used. The AA is found by name, following the pattern "YA_XXX_YYY" where XXX is the name of an existing armor addon and YYY is the name or class of the furry race. XXX should be the name of an existing armor addon, using the addon with the shortest name; the furry addon will replace it everywhere. (If several addons have names of the same length, use the alphabetically first.) 
 
 * Races can be assigned classes such as DOG, CAT, UNG (ungulate), ARG (argonian). For headgear the main difference is muzzle size and shape, so these cover the main differentiators. Classes can also be used as a substitute for the full race name, e.g. "LYK" instead of "LykaiosRace". 
 
