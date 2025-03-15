@@ -48,15 +48,15 @@ Furry races do not use the "RNAM - Armor Race" mechanism. Instead they depend on
 
 * New AA records are defined for furry races. The Armor (ARMO) record is overridden to add any furry AA records but vanilla AA records are not removed. This means any changes to armor records made by other mods will be preserved.
 
-* By default, the Khajiit AA is treated as the furry variant for an armor. So the furrified race is added to the Khajiit AA and removed from all the rest.
+* By default, the Khajiit AA is treated as the furry variant for an armor. This is generally correct for headgear. So the furrified race is added to the Khajiit AA and removed from all the rest.
 
-* If a more specific AA is defined for a race, it is used. Races can be assigned classes: DOG, CAT, UNG (ungulate), ARG (argonian). For headgear the main difference is muzzle size and shape, so these cover the main differentiators. Classes can also be used as a substitute for the full race name, e.g. "LYK" instead of "LykaiosRace". 
+* If a more specific AA is defined for a race, it is used. The AA is found by name, following the pattern "YA_XXX_YYY" where XXX is the name of an existing armor addon and YYY is the name or class of the furry race. XXX should be the name of an existing armor addon; the furry addon will replace it everywhere. 
 
-* The AA variant may be found by assigning it in the furrifier explicitly. Or it may be found by name: ClothesCirclet01 vs. YA_ClothesCirclet01_DOG.
+* Races can be assigned classes such as DOG, CAT, UNG (ungulate), ARG (argonian). For headgear the main difference is muzzle size and shape, so these cover the main differentiators. Classes can also be used as a substitute for the full race name, e.g. "LYK" instead of "LykaiosRace". 
 
-* The AA variants themselves are found in their own ESP so they can be used by any race. (Which is another slot in the load order. It would be possible to copy the entire record into the patch ESP. Is that worth it?)
+* Specially-defined AA variants themselves are found in their own ESP so they can be used by any race. (Which is another slot in the load order. It would be possible to copy the entire record into the patch ESP. Is that worth it?)
 
-**_Issue: To make a furry armor addon findable, it has to have a name associated with the armor_**. Cases to cover:
+**(Resolved as above) _Issue: To make a furry armor addon findable, it has to have a name associated with the armor_**. Cases to cover:
 
 * The armor covers one bodypart and there's only one using a set of armor addons. Base case.
 * Two or more armors use (some of) the same armor addons. Then when we furrify the second armor we find, we need to notice that there's already a furry variant for our target race and just add that to the second armor. 
