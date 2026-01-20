@@ -1,3 +1,5 @@
+Works with Yiffy Age of Skyrim.
+
 Make patches to work with your load order using xEdit.
 
 **Gear patcher** - Vanilla headgear is already set in the base mod. Gear added by other mods isn't, and any modifications to vanilla gear made by other mods will be lost. Build a patch to make sure your load order works with YA. Do this and load this after the consolidated gear mod you made above.
