@@ -25,25 +25,28 @@ That's it!
 At step 4 you can choose to furrify just certain NPCs. Select those in the left panel before running the script, if you want to do this.
 
 Furrification schemes:
-* All Races -- Uses all canine, feline, and otter races. Elves are felines, humans are canines, mostly. Most Winterhold NPCs are changed to snow leopards, just to get more of them in game. Many sailors are changed to otters. Bretons are hyenas and Reachmen are striped hyenas, because they're closely related in game lore. High elves are lions, orcs are tigers, wood elves are cheetahs.
-* Cats & Dogs -- Just canines and felines. Same scheme as above.
-* Legacy -- Uses the race assignments in the older mod (Furry Age of Skyrim). Cats & dogs only.
-* User-defined -- You get to say. Go wild. See below for how to set this up.
+* **All Races** -- Uses all canine, feline, and otter races. Elves are felines, humans are canines, mostly. Most Winterhold NPCs are changed to snow leopards, just to get more of them in game. Many sailors are changed to otters. Bretons are hyenas and Reachmen are striped hyenas, because they're closely related in game lore. High elves are lions, orcs are tigers, wood elves are cheetahs.
+* **Cats & Dogs** -- Just canines and felines. Same scheme as above.
+* **Legacy** -- Uses the race assignments in the older mod (Furry Age of Skyrim). Cats & dogs only.
+* **User Defined** -- You get to say. Go wild. See below for how to set this up.
 
 ## Level 2: Reassign races
 
 Maybe you don't like the way I assigned races. Maybe you have your own scheme you want to try.
 
-1. Open BDFurrySkyrim_Preferences.pas in the "Edit Scripts" folder of your xEdit installation.
+1. Open BDFurrySkyrim_Preferences_User.pas in the "Edit Scripts" folder of your xEdit installation.
 2. Reassign races as you wish. Take out a whole race assignment if you want that race to stay human. Use "subraces" and factions to set groups of NPCs to a particular furry race. See how Winterhold is handled for an example of that. Details are in the file.
-3. Furrify your load order as above.
-
-If you like the old race assignments (Bretons as foxes, High Elves as cheetahs, Orcs as lions), the BDFurrySkyrim_Preferences_Legacy.pas file will do that. Rename it to "BDFurrySkyrim_Preferences.pas" and run as above.
+3. Furrify your load order as above, selecting the "User Defined" scheme.
 
 ## Level 3: Define new races
 
-You may have other races you want to incorporate. Otters, selachii, deer, whatever is out there, or your own race. They get to play too. 
+You may have other races you want to incorporate. Otters, Selachii, deer, whatever is out there, or your own race. They get to play too. 
 
-1. Just reference your new race in the preferences file as above. The race will be used as defined. BUT the furrifier may be stupid about how it assigns tint layers, hair, eyes, or scars. If so:
 1. Open BDFurrySkyrimUserRaceDefs.pas in the Edit Scripts folder.
 2. Add new lines to the "DefineFurryRacesUser" routine. Look at BDFurrySkyrimRaceDefs.pas for examples.
+1. Reference your new race in BDFurrySkyrim_Preferences_User.pas as above. The race will be used as defined. BUT the furrifier may be stupid about how it assigns tint layers, hair, eyes, or scars. You can control that to some degree by 
+
+- Specifying the class for tints. "Paint" won't be assigned, mostly. It will only use one of the other classes, so you don't get face tint buildup.
+- Specifying a specific assignment between a vanilla asset and your furry asset. 
+- Specifying labels for your furry asset so it's only assigned appropriately.
+
