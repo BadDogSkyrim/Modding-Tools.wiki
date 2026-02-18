@@ -1,6 +1,8 @@
-Furry Skyrim Reborn furrifier is [here](https://github.com/BadDogSkyrim/Modding-Tools/wiki/Skyrim-Reborn-Furrifier).
+# Furry Skyrim Reborn 
 
-# Fallout 4 Furrification: How to do it
+Furry Skyrim Reborn furrifier instructions [here](https://github.com/BadDogSkyrim/Modding-Tools/wiki/Skyrim-Reborn-Furrifier).
+
+# Fallout 4 Furrification
 
 This page will tell you how to furrify your FO4 load order. There are four levels of complexity, but be warned that everything after the first requires you to have and use both xEdit and Creation Kit. So get those first and make sure they are running correctly.
 
